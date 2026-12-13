@@ -1,7 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
-import 'package:mental_zen/screens/settings_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mental_zen/screens/journaleditor_screen.dart';
+import 'package:mental_zen/screens/today_screen.dart';
 
 import 'firebase_options.dart';
 import 'auth_service.dart';
@@ -97,8 +98,64 @@ class _AuthGateState extends State<AuthGate> {
         }
         final user = snapshot.data;
         if (user == null) return const LoginScreen();
-        return SettingsScreen();
+        return const HomeShell();
       },
+    );
+  }
+}
+
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  int _index = 0;
+
+  final List<Widget> _pages = const [
+    TodayScreen(),
+    JournalEditorScreen(),
+    PlaceholderPage(title: 'Trends'),
+    PlaceholderPage(title: 'Settings'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(index: _index, children: _pages),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.purple,
+        onTap: (index) => setState(() => _index = index),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.today), label: 'Today'),
+          BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Journal'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.show_chart),
+            label: 'Trends',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'Settings',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class PlaceholderPage extends StatelessWidget {
+  const PlaceholderPage({super.key, required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(title), backgroundColor: Colors.purple),
+      body: const Center(child: Text('Coming soon')),
     );
   }
 }
