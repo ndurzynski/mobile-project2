@@ -1,6 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:mental_zen/screens/settings_screen.dart';
+
+import 'firebase_options.dart';
+import 'auth_service.dart';
+import 'screens/signin_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -92,7 +97,7 @@ class _AuthGateState extends State<AuthGate> {
         }
         final user = snapshot.data;
         if (user == null) return const LoginScreen();
-        return ProfileGate(key: ValueKey(user.uid), user: user);
+        return SettingsScreen();
       },
     );
   }

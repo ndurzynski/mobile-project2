@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1091935429291",
+    "project_id": "mad-project2-mental-zen",
+    "storage_bucket": "mad-project2-mental-zen.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091935429291:android:60b9495854b8491fe34dee",
+        "android_client_info": {
+          "package_name": "com.example.mental_zen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9Efz_C1IZfXkc0NC3nO7PQxjIj-hz-YM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
