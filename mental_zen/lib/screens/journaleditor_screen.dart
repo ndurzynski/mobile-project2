@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mental_zen/auth_service.dart';
+import 'package:mental_zen/screens/journallist_screen.dart';
 
 class JournalEditorScreen extends StatefulWidget {
+  const JournalEditorScreen({super.key});
+
   @override
   State<JournalEditorScreen> createState() => _JournalEditorState();
 }
@@ -26,10 +29,16 @@ class _JournalEditorState extends State<JournalEditorScreen> {
   // TODO: Save Journal Entry to Firebase
   Future<void> _saveEntry() async {
     if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _isSaving = true);
   }
 
-  // TODO: Cancel Jounral Entry
+  // TODO: Cancel Journal Entry
   Future<void> _cancelEntry() async {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (context) => JournalListScreen()));
+
     return;
   }
 
