@@ -1,8 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart';
 import 'package:mental_zen/screens/journaleditor_screen.dart';
+import 'package:mental_zen/screens/settings_screen.dart';
 import 'package:mental_zen/screens/today_screen.dart';
+import 'package:mental_zen/screens/trends_screen.dart';
 
 import 'firebase_options.dart';
 import 'auth_service.dart';
@@ -10,7 +14,14 @@ import 'screens/signin_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MaterialApp(home: SplashScreen()));
+  runApp(
+    const MaterialApp(
+      localizationsDelegates: [
+        flutter_material.DefaultMaterialLocalizations.delegate,
+      ],
+      home: SplashScreen(),
+    ),
+  );
 }
 
 class SplashScreen extends StatefulWidget {
@@ -116,8 +127,8 @@ class _HomeShellState extends State<HomeShell> {
   final List<Widget> _pages = const [
     TodayScreen(),
     JournalEditorScreen(),
-    PlaceholderPage(title: 'Trends'),
-    PlaceholderPage(title: 'Settings'),
+    TrendsScreen(),
+    SettingsScreen(),
   ];
 
   @override
@@ -142,20 +153,6 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class PlaceholderPage extends StatelessWidget {
-  const PlaceholderPage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title), backgroundColor: Colors.purple),
-      body: const Center(child: Text('Coming soon')),
     );
   }
 }
