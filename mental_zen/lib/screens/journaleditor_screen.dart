@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -75,7 +77,10 @@ class _JournalEditorState extends State<JournalEditorScreen> {
 
       for (var index = 0; index < _selectedImages.length; index++) {
         final selectedImage = _selectedImages[index];
-        final bytes = await selectedImage.file.readAsBytes();
+        final file = selectedImage.file;
+        final Uint8List bytes = file is Uint8List
+            ? file
+            : await file.readAsBytes();
         final fileName =
             '${entryId}_${index}_${DateTime.now().microsecondsSinceEpoch}';
         final storageRef = FirebaseStorage.instance
