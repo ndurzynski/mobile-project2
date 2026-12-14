@@ -32,7 +32,7 @@ The apk file will be found in build/app/outputs/flutter-apk
 3. Tap Install, then open Mental Zen.
 
 ## Usage
-The app has a login/register screen where a user and log in using their credentials. Once the user has logged in, there are tabs for logging todays mood, viewing journal entries, viewing trends, and settings. The user can add new journal entries as well.
+The app has a login/register screen where a user can log in using their credentials. Once the user has logged in, there are tabs for logging today's mood, viewing journal entries, viewing trends, and settings. The user can add new journal entries as well.
 
 ## Firebase
 
