@@ -3,7 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart';
-import 'package:mental_zen/screens/journaleditor_screen.dart';
+import 'package:mental_zen/screens/journallist_screen.dart';
 import 'package:mental_zen/screens/settings_screen.dart';
 import 'package:mental_zen/screens/today_screen.dart';
 import 'package:mental_zen/screens/trends_screen.dart';
@@ -126,7 +126,7 @@ class _HomeShellState extends State<HomeShell> {
 
   final List<Widget> _pages = const [
     TodayScreen(),
-    JournalEditorScreen(),
+    JournalListScreen(),
     TrendsScreen(),
     SettingsScreen(),
   ];
