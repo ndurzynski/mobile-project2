@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart';
 import 'package:mental_zen/screens/journaleditor_screen.dart';
+import 'package:mental_zen/screens/settings_screen.dart';
 import 'package:mental_zen/screens/today_screen.dart';
 import 'package:mental_zen/screens/trends_screen.dart';
 
@@ -127,7 +128,7 @@ class _HomeShellState extends State<HomeShell> {
     TodayScreen(),
     JournalEditorScreen(),
     TrendsScreen(),
-    PlaceholderPage(title: 'Settings'),
+    SettingsScreen(),
   ];
 
   @override
@@ -152,20 +153,6 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class PlaceholderPage extends StatelessWidget {
-  const PlaceholderPage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title), backgroundColor: Colors.purple),
-      body: const Center(child: Text('Coming soon')),
     );
   }
 }
