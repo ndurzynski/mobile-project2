@@ -4,7 +4,7 @@ Mental Zen is an app designed to help a user journal their day to day mental hea
 
 ## Getting Started
 
-Apk File: [Mental Zen](build/app/outputs/flutter-apk/Mental_Zen_UGP06.apk)
+Apk File: [Mental Zen](Mental_Zen_UGP06.apk)
 
 This project uses Flutter in order to compile and run the project. After installing Flutter, navigate to the mental_zen folder.
 ```
