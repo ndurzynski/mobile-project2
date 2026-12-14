@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mental_zen/screens/journallist_screen.dart';
+import 'package:mental_zen/main.dart';
 import 'package:image_field/image_field.dart';
 
 class JournalEditorScreen extends StatefulWidget {
@@ -13,8 +13,6 @@ class JournalEditorScreen extends StatefulWidget {
 }
 
 class _JournalEditorState extends State<JournalEditorScreen> {
-  //TODO: Implement JournalEditor Screen
-
   final _formKey = GlobalKey<FormState>();
 
   // Controllers
@@ -24,7 +22,7 @@ class _JournalEditorState extends State<JournalEditorScreen> {
   bool _isSaving = false;
 
   DateTime? _selectedDate;
-  List<ImageAndCaptionModel> _selectedImages = [];
+  // List<ImageAndCaptionModel> _selectedImages = [];
 
   @override
   void dispose() {
@@ -38,8 +36,8 @@ class _JournalEditorState extends State<JournalEditorScreen> {
     final DateTime? picked = await showDatePicker(
       context: context,
       initialDate: _selectedDate ?? DateTime.now(),
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
+      firstDate: DateTime(2020),
+      lastDate: DateTime.now(),
     );
 
     if (picked != null && picked != _selectedDate) {
@@ -104,7 +102,7 @@ class _JournalEditorState extends State<JournalEditorScreen> {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Journal entry saved')));
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(builder: (context) => JournalListScreen()),
+        MaterialPageRoute<void>(builder: (context) => HomeShell()),
       );
     } catch (error) {
       if (!mounted) return;
@@ -118,11 +116,9 @@ class _JournalEditorState extends State<JournalEditorScreen> {
     }
   }
 
-  // TODO: Cancel Journal Entry
   Future<void> _cancelEntry() async {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (context) => JournalListScreen()));
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (context) => HomeShell()));
 
     return;
   }
@@ -152,7 +148,7 @@ class _JournalEditorState extends State<JournalEditorScreen> {
                   controller: _titleController,
                   decoration: const InputDecoration(
                     labelText: 'Title',
-                    prefixIcon: Icon(Icons.email),
+                    prefixIcon: Icon(Icons.title),
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
@@ -164,7 +160,7 @@ class _JournalEditorState extends State<JournalEditorScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                //TODO: Add Date Form Picker
+                // Date Form
                 TextFormField(
                   controller: _dateController,
                   readOnly: true, // Prevents keyboard from opening
@@ -190,7 +186,7 @@ class _JournalEditorState extends State<JournalEditorScreen> {
                   maxLines: 10,
                   decoration: const InputDecoration(
                     labelText: 'Journal Entry',
-                    prefixIcon: Icon(Icons.email),
+                    prefixIcon: Icon(Icons.edit_note),
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
@@ -202,27 +198,27 @@ class _JournalEditorState extends State<JournalEditorScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Image Uploader
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Add Images',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                ImageField(
-                  files: _selectedImages,
-                  multipleUpload: true,
-                  cardinality: 5,
-                  enabledCaption: true,
-                  onSave: (images) {
-                    setState(() {
-                      _selectedImages = images ?? [];
-                    });
-                  },
-                ),
-                const SizedBox(height: 16),
+                // // TODO: Image Uploader (Doesn't Work)
+                // const Align(
+                //   alignment: Alignment.centerLeft,
+                //   child: Text(
+                //     'Add Images',
+                //     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                //   ),
+                // ),
+                // const SizedBox(height: 8),
+                // ImageField(
+                //   files: _selectedImages,
+                //   multipleUpload: true,
+                //   cardinality: 5,
+                //   enabledCaption: true,
+                //   onSave: (images) {
+                //     setState(() {
+                //       _selectedImages = images ?? [];
+                //     });
+                //   },
+                // ),
+                // const SizedBox(height: 16),
 
                 // Save Button
                 ElevatedButton(

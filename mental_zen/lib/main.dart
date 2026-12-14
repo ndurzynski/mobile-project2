@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mental_zen/screens/journaleditor_screen.dart';
+import 'package:mental_zen/screens/journallist_screen.dart';
 import 'package:mental_zen/screens/today_screen.dart';
 
 import 'firebase_options.dart';
@@ -115,7 +115,7 @@ class _HomeShellState extends State<HomeShell> {
 
   final List<Widget> _pages = const [
     TodayScreen(),
-    JournalEditorScreen(),
+    JournalListScreen(),
     PlaceholderPage(title: 'Trends'),
     PlaceholderPage(title: 'Settings'),
   ];
