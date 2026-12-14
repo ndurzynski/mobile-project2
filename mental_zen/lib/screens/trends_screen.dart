@@ -13,6 +13,8 @@ class TrendsScreen extends StatefulWidget {
 class _TrendsState extends State<TrendsScreen> {
   final MoodService _moodService = MoodService();
   final List<String> _moodLabels = ['Very bad', 'Bad', 'Okay', 'Good', 'Great'];
+  final String _generalPrompt =
+      'What is one thing you noticed about how you felt this week?';
 
   List<DateTime> _days = [];
   List<int?> _moods = [];
@@ -93,12 +95,20 @@ class _TrendsState extends State<TrendsScreen> {
       }
 
       String averageText;
+      String reflectionPrompt;
       if (count < 2) {
         averageText = 'Average mood: Not enough data';
+        reflectionPrompt = _generalPrompt;
       } else {
         averageText =
             'Average mood: ${(total / count).toStringAsFixed(1)} '
             '(from $count days)';
+        if (total / count < 3) {
+          reflectionPrompt = 'What might make tomorrow a little easier?';
+        } else {
+          reflectionPrompt =
+              'What helped this week, and what do you want to continue?';
+        }
       }
 
       body = ListView(
@@ -141,6 +151,15 @@ class _TrendsState extends State<TrendsScreen> {
             ),
           const SizedBox(height: 16),
           Text(averageText, style: const TextStyle(fontSize: 18)),
+          const SizedBox(height: 24),
+          const Text(
+            'Reflection prompt',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 4),
+          const Text('Rule-based reflection, not medical advice.'),
+          const SizedBox(height: 8),
+          Text(reflectionPrompt, style: const TextStyle(fontSize: 16)),
         ],
       );
     }
